@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeerCare — Army Veteran &amp; Veer Nari Grievance Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Prototype & Jury Security Reminder Banner -->
+  <div class="prototype-banner no-print" role="status">
+    <div class="container banner-inner banner-split">
+      <div class="banner-left">
+        <span class="banner-badge">PROTOTYPE</span>
+        <span data-i18n="demoBanner">FRONTEND PROTOTYPE — For Production: Requires Govt-Grade Encryption (AES-256), OTP/DigiLocker Auth &amp; CERT-In Security Audit</span>
+      </div>
+      <div id="offlineStatusPill" class="offline-pill online" aria-live="polite">
+        <span class="offline-dot" aria-hidden="true"></span>
+        <span id="offlineStatusText" data-i18n="offlineOnline">Offline-Ready (Encrypted Local Queue Active)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24x7 Emergency Helpline Strip -->
+  <div class="helpline-strip no-print" aria-label="Emergency Helplines">
+    <div class="container helpline-inner">
+      <strong class="helpline-title" data-i18n="helplineLabel">24x7 Emergency Helplines:</strong>
+      <div class="helpline-links">
+        <a href="tel:1800114115" class="helpline-pill helpline-urgent">
+          <span class="pill-icon" aria-hidden="true">&#9742;</span>
+          <span data-i18n="helplineEchs">ECHS Medical (Demo): 1800-114-115</span>
+        </a>
+        <a href="tel:18001805325" class="helpline-pill">
+          <span class="pill-icon" aria-hidden="true">&#9742;</span>
+          <span data-i18n="helplineSparsh">SPARSH Pension (Demo): 1800-180-5325</span>
+        </a>
+        <a href="tel:1800112025" class="helpline-pill">
+          <span class="pill-icon" aria-hidden="true">&#9742;</span>
+          <span data-i18n="helplineWelfare">Army Welfare Cell (Demo): 1800-11-2025</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">VC</div>
+        <div>
+          <h1 class="brand-title">VeerCare</h1>
+          <p class="brand-sub" data-i18n="brandSub">Army Veteran &amp; Veer Nari Grievance Portal</p>
+        </div>
+      </div>
+
+      <nav class="nav-controls" aria-label="Primary Navigation">
+        <button id="btnNavCitizen" class="nav-btn active" type="button" data-i18n="navCitizen">Citizen Portal</button>
+        <button id="btnNavAdmin" class="nav-btn" type="button" data-i18n="navAdmin">Welfare Officer (Admin)</button>
+        <button id="btnNavSecurity" class="nav-btn nav-btn-outline" type="button" data-i18n="navSecurity">Security &amp; Architecture</button>
+
+        <div class="lang-box">
+          <label for="langSelect" class="lang-label" data-i18n="langLabel">Language:</label>
+          <select id="langSelect" class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+          </select>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== CITIZEN PORTAL ==================== -->
+    <section id="citizenSection" class="portal-section">
+      <!-- Citizen OTP Login Card -->
+      <div id="citizenAuthCard" class="card auth-card">
+        <div class="card-header">
+          <h2 data-i18n="citizenLoginTitle">Veteran &amp; Veer Nari Sign In (OTP)</h2>
+          <p class="muted-text" data-i18n="citizenLoginDesc">
+            No complex passwords needed. Sign in safely with your Registered Mobile / Service ID and a one-time OTP. You will only see your own grievances.
+          </p>
+        </div>
+
+        <form id="citizenLoginForm" class="senior-form">
+          <div class="form-group">
+            <label for="citizenIdentifier" data-i18n="labelMobile">Registered Mobile Number or Service ID</label>
+            <input
+              id="citizenIdentifier"
+              type="text"
+              class="input-lg"
+              data-i18n-placeholder="placeholderMobile"
+              placeholder="e.g., 9876543210 or IC-45892K"
+              value="9876543210"
+              required
+            />
+          </div>
+
+          <div class="otp-row">
+            <button id="btnSendOtp" type="button" class="btn btn-secondary" data-i18n="btnSendOtp">Send OTP</button>
+            <span id="otpSentMsg" class="inline-feedback hidden" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="citizenOtp" data-i18n="labelOtp">Enter 6-Digit OTP</label>
+            <input
+              id="citizenOtp"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              class="input-lg otp-input"
+              placeholder="123456"
+              required
+            />
+            <p class="helper-text" data-i18n="otpHint">Demo OTP for Viva: 123456</p>
+          </div>
+
+          <div id="citizenAuthError" class="alert alert-danger hidden" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btnVerifyOtp">Verify &amp; Sign In</button>
+        </form>
+      </div>
+
+      <!-- Citizen Logged-In Workspace -->
+      <div id="citizenWorkspace" class="hidden">
+        <div class="session-bar no-print">
+          <div class="session-info">
+            <span class="session-dot" aria-hidden="true"></span>
+            <span data-i18n="loggedInAs">Signed in as:</span>
+            <strong id="citizenSessionName">9876543210</strong>
+          </div>
+          <button id="btnCitizenLogout" type="button" class="btn btn-outline-sm" data-i18n="btnLogout">Sign Out</button>
+        </div>
+
+        <div class="tab-bar no-print" role="tablist">
+          <button id="tabBtnFile" class="tab-btn active" type="button" role="tab" data-i18n="tabFile">1. File a Grievance</button>
+          <button id="tabBtnTrack" class="tab-btn" type="button" role="tab" data-i18n="tabTrack">2. My Grievances &amp; Track ID</button>
+        </div>
+
+        <!-- TAB 1: File Grievance -->
+        <div id="tabFilePanel">
+          <div id="grievanceFormCard" class="card">
+            <div class="card-header">
+              <h2 data-i18n="formTitle">Submit a New Grievance</h2>
+              <p class="muted-text" data-i18n="formSubtitle">Large, simple steps. Speak or type your issue below.</p>
+            </div>
+
+            <form id="grievanceForm" class="senior-form">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="applicantCategory" data-i18n="labelCategory">I am a:</label>
+                  <select id="applicantCategory" class="input-lg">
+                    <option value="Army Veteran" data-i18n="catVeteran">Army Veteran (Ex-Serviceman)</option>
+                    <option value="Veer Nari" data-i18n="catVeerNari">Veer Nari (War Widow)</option>
+                    <option value="Next of Kin" data-i18n="catNok">Dependent / Next of Kin</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="applicantName" data-i18n="labelFullName">Full Name &amp; Rank</label>
+                  <input
+                    id="applicantName"
+                    type="text"
+                    class="input-lg"
+                    data-i18n-placeholder="placeholderName"
+                    placeholder="e.g., Havildar Ramesh Singh (Retd) / Smt. Sunita Devi"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="problemType" data-i18n="labelProblemType">Problem Category</label>
+                <select id="problemType" class="input-lg">
+                  <option value="Pension" data-i18n="probPension">Pension / SPARSH</option>
+                  <option value="Medical" data-i18n="probMedical">Medical / ECHS</option>
+                  <option value="Housing" data-i18n="probHousing">Housing / AWPO</option>
+                  <option value="Canteen" data-i18n="probCanteen">CSD / Canteen</option>
+                  <option value="Other" data-i18n="probOther">Other Welfare Matter</option>
+                </select>
+              </div>
+
+              <!-- Voice-to-Text Description Box -->
+              <div class="form-group">
+                <label for="grievanceDesc" data-i18n="labelDescription">Describe Your Problem (Type or Speak)</label>
+                <div class="voice-textarea-wrap">
+                  <textarea
+                    id="grievanceDesc"
+                    rows="5"
+                    class="textarea-lg"
+                    data-i18n-placeholder="placeholderDesc"
+                    placeholder="Please tell us what happened. For example: My ECHS card renewal is pending or my pension has not been credited..."
+                    required
+                  ></textarea>
+                  <div class="voice-toolbar">
+                    <button id="btnVoiceInput" type="button" class="btn btn-mic">
+                      <span class="mic-icon" aria-hidden="true">&#127908;</span>
+                      <span id="voiceBtnLabel" data-i18n="btnVoiceSpeak">Speak (Voice Input)</span>
+                    </button>
+                    <button id="btnVoiceDemo" type="button" class="btn btn-outline-sm" data-i18n="btnVoiceDemo">Simulate Voice Sample</button>
+                  </div>
+                </div>
+                <p class="helper-text" data-i18n="voiceHint">Seniors can press the microphone button to dictate instead of typing.</p>
+                <p id="voiceStatusText" class="inline-feedback hidden" aria-live="polite"></p>
+              </div>
+
+              <!-- Auto-Priority & AI Sentiment Live Indicator -->
+              <div id="sentimentLiveRow" class="sentiment-live-row hidden" aria-live="polite">
+                <span>AI Triage &amp; Sentiment:</span>
+                <span id="sentimentLiveBadge" class="badge badge-normal" data-i18n="sentimentRoutine">Routine</span>
+              </div>
+
+              <div id="autoPriorityAlert" class="alert alert-priority hidden" role="status">
+                <span class="priority-icon" aria-hidden="true">&#9888;</span>
+                <span data-i18n="autoPriorityBanner">
+                  HIGH PRIORITY DETECTED: Medical / Urgent keywords found. This case will be flagged at the top of the Welfare Officer dashboard (48-hour target response).
+                </span>
+              </div>
+
+              <!-- Document Upload Preview + Simulated Malware Scanner + OCR Auto-Fill -->
+              <div class="form-group">
+                <label for="docUpload" data-i18n="labelUpload">Attach Supporting Document (Optional)</label>
+                <div class="upload-box">
+                  <p class="upload-sub" data-i18n="uploadSub">Discharge Book, PPO Copy, or ECHS Card (PDF, JPG, PNG)</p>
+                  <div class="upload-actions">
+                    <label for="docUpload" class="btn btn-secondary upload-btn-label" data-i18n="btnChooseFile">Choose File from Device</label>
+                    <input id="docUpload" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only" />
+                    <button id="btnSampleDoc" type="button" class="btn btn-outline-sm" data-i18n="btnSampleFile">Use Sample PPO_Copy.pdf</button>
+                    <button id="btnOcrAutofill" type="button" class="btn btn-outline-sm btn-ocr" data-i18n="btnOcrAutofill">Demo OCR Auto-Fill</button>
+                    <button id="btnInfectedDoc" type="button" class="btn btn-outline-sm btn-danger-outline" data-i18n="btnInfectedFile">Test Infected File (Demo)</button>
+                  </div>
+
+                  <div id="ocrStatusMsg" class="inline-feedback hidden" aria-live="polite"></div>
+
+                  <div id="scanProgressBox" class="scan-progress hidden" aria-live="polite">
+                    <span class="scan-spinner" aria-hidden="true"></span>
+                    <span id="scanProgressText">Scanning file...</span>
+                  </div>
+
+                  <div id="uploadPreview" class="upload-preview hidden" aria-live="polite">
+                    <span class="check-circle" aria-hidden="true">&#10004;</span>
+                    <div class="upload-preview-info">
+                      <div>
+                        <strong data-i18n="uploadSuccess">Document Verified &amp; Ready:</strong>
+                        <span id="uploadFileName" class="file-name"></span>
+                        <span id="uploadFileSize" class="file-size"></span>
+                      </div>
+                      <div id="uploadScanMeta" class="scan-meta-line">MIME-type checked &bull; Safe / No Malware Detected</div>
+                    </div>
+                    <button id="btnClearDoc" type="button" class="btn btn-outline-sm btn-clear-doc" data-i18n="btnClearFile">Remove File</button>
+                  </div>
+
+                  <div id="uploadBlockedAlert" class="alert alert-danger upload-blocked hidden" role="alert">
+                    <span aria-hidden="true">&#128721;</span>
+                    <div class="upload-preview-info">
+                      <strong>Quarantined / Malware Detected — Blocked:</strong>
+                      <span id="blockedFileName"></span>
+                      <div class="helper-text">Submission with this file is blocked and logged to the Welfare Officer Security Tracker.</div>
+                    </div>
+                    <button id="btnClearBlockedDoc" type="button" class="btn btn-outline-sm" data-i18n="btnClearFile">Remove File</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Duplicate Detector Notice -->
+              <div id="duplicateAlert" class="alert alert-warning hidden" role="alert">
+                <div class="dup-body">
+                  <strong>&#9888; Possible Duplicate Detected:</strong>
+                  <span id="duplicateMsg"></span>
+                  <div class="dup-actions">
+                    <button id="btnViewExistingDup" type="button" class="btn btn-outline-sm" data-i18n="btnViewExisting">View My Existing Case</button>
+                    <button id="btnSubmitAnywayDup" type="button" class="btn btn-secondary btn-sm-inline" data-i18n="btnSubmitAnyway">Submit Anyway</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-submit-lg" data-i18n="btnSubmitGrievance">
+                Submit Grievance &amp; Get Tracking ID
+              </button>
+            </form>
+          </div>
+
+          <!-- Printable / Downloadable Acknowledgment Receipt Card -->
+          <div id="receiptCard" class="card receipt-card hidden" aria-live="polite">
+            <div class="receipt-top">
+              <div class="receipt-seal">VC</div>
+              <div>
+                <h2 data-i18n="receiptHeading">Grievance Acknowledgment Receipt</h2>
+                <p class="muted-text" data-i18n="receiptSuccessMsg">
+                  Your complaint has been safely recorded. Please save your Tracking ID below.
+                </p>
+              </div>
+            </div>
+
+            <div class="receipt-grid">
+              <div class="receipt-item receipt-highlight">
+                <span class="receipt-label" data-i18n="receiptTrackId">Tracking ID</span>
+                <strong id="recTrackId" class="receipt-track-id">VC-2025-1042</strong>
+              </div>
+              <div class="receipt-item">
+                <span class="receipt-label" data-i18n="receiptDate">Date &amp; Time</span>
+                <strong id="recDate">-</strong>
+              </div>
+              <div class="receipt-item">
+                <span class="receipt-label" data-i18n="receiptApplicant">Applicant</span>
+                <strong id="recApplicant">-</strong>
+              </div>
+              <div class="receipt-item">
+                <span class="receipt-label" data-i18n="receiptCategory">Problem Type</span>
+                <strong id="recCategory">-</strong>
+              </div>
+              <div class="receipt-item">
+                <span class="receipt-label" data-i18n="receiptPriority">Priority Level</span>
+                <strong id="recPriority">-</strong>
+              </div>
+              <div class="receipt-item">
+                <span class="receipt-label" data-i18n="receiptTimeline">Expected Reply Timeline</span>
+                <strong id="recTimeline">-</strong>
+              </div>
+            </div>
+
+            <div class="receipt-doc-line" id="recDocRow"></div>
+
+            <div class="receipt-actions no-print">
+              <button id="btnPrintReceipt" type="button" class="btn btn-primary" data-i18n="btnPrintReceipt">Print / Save PDF Receipt</button>
+              <button id="btnDownloadReceipt" type="button" class="btn btn-secondary" data-i18n="btnDownloadReceipt">Download Receipt (.txt)</button>
+              <button id="btnFileAnother" type="button" class="btn btn-outline-sm" data-i18n="btnFileAnother">File Another Grievance</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Citizen Track Grievances -->
+        <div id="tabTrackPanel" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <h2 data-i18n="trackTitle">My Submitted Grievances</h2>
+              <p class="muted-text" data-i18n="trackDesc">Privacy Notice: Showing only grievances belonging to your signed-in account.</p>
+            </div>
+
+            <div class="search-bar-wrap">
+              <input
+                id="citizenSearchInput"
+                type="search"
+                class="input-lg"
+                data-i18n-placeholder="searchTrackPlaceholder"
+                placeholder="Search by Tracking ID (e.g. VC-2025-...) or keyword"
+              />
+            </div>
+
+            <div id="citizenGrievanceList" class="grievance-cards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN / WELFARE OFFICER PORTAL ==================== -->
+    <section id="adminSection" class="portal-section hidden">
+      <!-- Admin 2FA Login Card -->
+      <div id="adminAuthCard" class="card auth-card">
+        <div class="card-header">
+          <h2 data-i18n="adminLoginTitle">Welfare Officer Portal (2FA Protected)</h2>
+          <p class="muted-text" data-i18n="adminLoginDesc">
+            Authorized Army Welfare Officers only. Every status update is permanently recorded in the Accountability Audit Log.
+          </p>
+        </div>
+
+        <form id="adminLoginForm" class="senior-form">
+          <div class="form-group">
+            <label for="officerId" data-i18n="labelOfficerId">Officer Service ID</label>
+            <input id="officerId" type="text" class="input-lg" value="MAJ-VERMA-01" required />
+          </div>
+          <div class="form-group">
+            <label for="officerPin" data-i18n="labelOfficerPin">Password / PIN</label>
+            <input id="officerPin" type="password" class="input-lg" value="army2025" required />
+          </div>
+          <div class="form-group">
+            <label for="officer2fa" data-i18n="label2fa">2-Factor Authenticator Code (2FA)</label>
+            <div class="otp-row">
+              <input id="officer2fa" type="text" inputmode="numeric" maxlength="6" class="input-lg otp-input" placeholder="654321" required />
+              <button id="btnFillDemo2fa" type="button" class="btn btn-secondary">Fill Demo 2FA</button>
+            </div>
+            <p class="helper-text" data-i18n="admin2faHint">Demo Credentials: MAJ-VERMA-01 | PIN: army2025 | 2FA: 654321</p>
+          </div>
+          <div id="adminAuthError" class="alert alert-danger hidden" role="alert"></div>
+          <div id="adminIdleLogoutNotice" class="alert alert-warning hidden" role="status"></div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btnAdminLogin">Authenticate with 2FA</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Workspace -->
+      <div id="adminWorkspace" class="hidden">
+        <div class="session-bar">
+          <div class="session-info">
+            <span class="session-dot" aria-hidden="true"></span>
+            <strong id="adminSessionName">MAJ-VERMA-01 (2FA Verified)</strong>
+          </div>
+          <div class="session-right">
+            <div id="sessionCountdownBadge" class="countdown-badge" title="Zero-Trust Auto-Logout Timer">
+              <span data-i18n="sessionTimerLabel">Zero-Trust Session:</span>
+              <strong id="sessionCountdownVal">15:00</strong>
+            </div>
+            <button id="btnTestIdleTimer" type="button" class="btn btn-outline-sm" data-i18n="btnTestIdle">Test Idle</button>
+            <button id="btnAdminLogout" type="button" class="btn btn-outline-sm" data-i18n="btnLogout">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="idleWarningBanner" class="alert alert-warning hidden" role="alert">
+          <span>&#9203; <strong>Session Expiring Soon:</strong> No activity detected. Auto-logout in <strong id="idleWarnSecs">15</strong>s — click anywhere to stay signed in.</span>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button id="adminTabBtnCases" class="tab-btn active" type="button" role="tab" data-i18n="adminTabCases">1. Grievance Command &amp; Triage</button>
+          <button id="adminTabBtnSecurity" class="tab-btn" type="button" role="tab" data-i18n="adminTabSecurity">2. Security &amp; System Health</button>
+        </div>
+
+        <div id="adminTabCasesPanel">
+          <h2 class="section-heading" data-i18n="adminDashTitle">Welfare Officer Command Dashboard</h2>
+
+        <!-- KPI Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="statTotal">Total Grievances</span>
+            <strong id="statTotalVal" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card stat-urgent">
+            <span class="stat-label" data-i18n="statHighPriority">High Priority (Medical/Urgent)</span>
+            <strong id="statHighVal" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card stat-review">
+            <span class="stat-label" data-i18n="statUnderReview">Under Review</span>
+            <strong id="statReviewVal" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card stat-done">
+            <span class="stat-label" data-i18n="statResolved">Resolved Cases</span>
+            <strong id="statResolvedVal" class="stat-val">0</strong>
+          </div>
+        </div>
+
+        <!-- Search & One-Click Filter Controls -->
+        <div class="card filter-card">
+          <div class="filter-row">
+            <input
+              id="adminSearchInput"
+              type="search"
+              class="input-lg admin-search"
+              data-i18n-placeholder="adminSearchPlaceholder"
+              placeholder="Search Tracking ID, Veteran Name, or Issue..."
+            />
+            <label class="toggle-chip">
+              <input id="filterHighPriorityOnly" type="checkbox" />
+              <span data-i18n="filterHighOnly">High Priority Only</span>
+            </label>
+          </div>
+
+          <div class="filter-pills-group">
+            <div class="pill-row" id="typeFilterPills" role="group" aria-label="Filter by Problem Type">
+              <button type="button" class="filter-pill active" data-type="ALL" data-i18n="filterAll">All Types</button>
+              <button type="button" class="filter-pill" data-type="Pension" data-i18n="filterPension">Pension</button>
+              <button type="button" class="filter-pill" data-type="Medical" data-i18n="filterMedical">Medical</button>
+              <button type="button" class="filter-pill" data-type="Housing" data-i18n="filterHousing">Housing</button>
+            </div>
+
+            <div class="pill-row" id="statusFilterPills" role="group" aria-label="Filter by Status">
+              <button type="button" class="filter-pill active" data-status="ALL" data-i18n="statusAll">All Statuses</button>
+              <button type="button" class="filter-pill" data-status="Action Required" data-i18n="statusActionRequired">Action Required</button>
+              <button type="button" class="filter-pill" data-status="Under Review" data-i18n="statusUnderReview">Under Review</button>
+              <button type="button" class="filter-pill" data-status="Resolved" data-i18n="statusResolved">Resolved</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminCitizenUploadBanner" class="alert alert-success-banner hidden" role="status"></div>
+
+        <!-- Grievance Cases Table -->
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="grievance-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colId">Tracking ID &amp; Date</th>
+                  <th data-i18n="colApplicant">Veteran / Veer Nari</th>
+                  <th data-i18n="colIssue">Issue &amp; Document</th>
+                  <th data-i18n="colPriority">Priority</th>
+                  <th data-i18n="colStatus">Status</th>
+                  <th data-i18n="colAction">One-Click Officer Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Accountability Audit Log -->
+        <div class="card audit-card">
+          <div class="card-header">
+            <h3 data-i18n="auditTitle">Accountability Audit Log (Immutable Record)</h3>
+            <p class="muted-text" data-i18n="auditDesc">Every click on Update Status is logged with Officer ID, Timestamp, and State Transition.</p>
+          </div>
+          <div id="auditLogList" class="audit-log-list"></div>
+        </div>
+        </div> <!-- end #adminTabCasesPanel -->
+
+        <!-- Admin Tab 2: Security & System Health -->
+        <div id="adminTabSecurityPanel" class="hidden">
+          <h2 class="section-heading" data-i18n="adminTabSecurity">2. Security &amp; System Health</h2>
+
+          <!-- DLP & Encrypted Backup Banner -->
+          <div class="dlp-banner">
+            <span class="dlp-shield" aria-hidden="true">&#128274;</span>
+            <strong id="dlpStatusLabel" data-i18n="dlpStatusText">AES-256 Encrypted Backup: Active — Last synced 2 mins ago (Simulated)</strong>
+          </div>
+
+          <!-- System Pulse Widget -->
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="systemPulseTitle">System Pulse (Live Subsystems)</h3>
+              <p class="muted-text">Real-time operational readiness across core VeerCare defense subsystems.</p>
+            </div>
+            <div class="pulse-grid">
+              <div class="pulse-tile">
+                <span class="pulse-name">Encrypted Database</span>
+                <span class="pulse-pill pulse-online">&#9679; Online / AES-256</span>
+              </div>
+              <div class="pulse-tile">
+                <span class="pulse-name">OTP &amp; 2FA Gateway</span>
+                <span class="pulse-pill pulse-online">&#9679; Active</span>
+              </div>
+              <div class="pulse-tile">
+                <span class="pulse-name">AI Triage &amp; Sentiment</span>
+                <span class="pulse-pill pulse-online">&#9679; Active</span>
+              </div>
+              <div class="pulse-tile">
+                <span class="pulse-name">Malware File Scanner</span>
+                <span class="pulse-pill pulse-online">&#9679; Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security Alerts & Intrusion Tracker -->
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="secAlertsTitle">Security Alerts &amp; Intrusion Tracker</h3>
+              <p class="muted-text" data-i18n="secAlertsDesc">Tracks blocked malware uploads, failed OTP/2FA attempts, and unusual bulk activity.</p>
+            </div>
+            <div class="table-responsive">
+              <table class="grievance-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Event Type</th>
+                    <th>Source / IP</th>
+                    <th>Details</th>
+                    <th>Status</th>
+                    <th>Officer Action</th>
+                  </tr>
+                </thead>
+                <tbody id="securityAlertsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI Officer Reply Assistant Modal -->
+  <div id="aiReplyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aiReplyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="aiReplyTitle" data-i18n="aiReplyTitle">AI Officer Reply Assistant</h2>
+        <button id="btnCloseAiReply" type="button" class="btn btn-outline-sm" data-i18n="secClose">Close</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="aiReplyMeta"></p>
+        <textarea id="aiReplyTextarea" rows="7" class="textarea-lg ai-reply-box"></textarea>
+        <div class="ai-reply-actions">
+          <button id="btnCopyAiReply" type="button" class="btn btn-primary" data-i18n="btnCopyReply">Copy Reply to Clipboard</button>
+          <span id="aiReplyCopiedMsg" class="inline-feedback hidden"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welfare Document Request Notice Modal -->
+  <div id="docNoticeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="docNoticeModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="docNoticeModalTitle" data-i18n="docNoticeModalTitle">Request Missing Document / Send Notice</h2>
+        <button id="btnCloseDocNotice" type="button" class="btn btn-outline-sm" data-i18n="secClose">Close</button>
+      </div>
+      <form id="docNoticeForm" class="modal-body">
+        <p class="muted-text" id="docNoticeMeta"></p>
+
+        <div class="form-group notice-checklist-group">
+          <label>Select Missing / Required Document(s):</label>
+          <div class="notice-checklist" id="docNoticeCheckboxes">
+            <label class="notice-check-item">
+              <input type="checkbox" value="PPO Copy (Pension Payment Order)" />
+              <span>PPO Copy (Pension Payment Order)</span>
+            </label>
+            <label class="notice-check-item">
+              <input type="checkbox" value="Bank Passbook / Cancelled Cheque (IFSC)" />
+              <span>Bank Passbook / Cancelled Cheque (IFSC)</span>
+            </label>
+            <label class="notice-check-item">
+              <input type="checkbox" value="ECHS Card (Front & Back)" />
+              <span>ECHS Card (Front &amp; Back)</span>
+            </label>
+            <label class="notice-check-item">
+              <input type="checkbox" value="Discharge Book / Service Record Page" />
+              <span>Discharge Book / Service Record Page</span>
+            </label>
+            <label class="notice-check-item">
+              <input type="checkbox" value="Doctor's Prescription / Hospital Bill" />
+              <span>Doctor's Prescription / Hospital Bill</span>
+            </label>
+            <label class="notice-check-item">
+              <input type="checkbox" value="Death Certificate / Next-of-Kin Proof" />
+              <span>Death Certificate / Next-of-Kin Proof</span>
+            </label>
+            <label class="notice-check-item">
+              <input type="checkbox" value="Life Certificate (Jeevan Pramaan)" />
+              <span>Life Certificate (Jeevan Pramaan)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="docNoticeMessage">Custom Officer Message for Veteran / Veer Nari:</label>
+          <textarea
+            id="docNoticeMessage"
+            rows="3"
+            class="textarea-lg"
+            placeholder="e.g., Please upload a clearer photo of your bank passbook showing IFSC code."
+          ></textarea>
+        </div>
+
+        <div id="docNoticeError" class="alert alert-danger hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btnSubmitNotice">Send Notice to Citizen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Welfare Officer Read-Only Inspection Modal (Cases & AI History) -->
+  <div id="welfareInspectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welfareInspectTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="welfareInspectTitle" data-i18n="welfareInspectTitle">Welfare Read-Only Inspection: Cases &amp; AI History</h2>
+        <button id="btnCloseWelfareInspect" type="button" class="btn btn-outline-sm" data-i18n="secClose">Close</button>
+      </div>
+      <div class="modal-body">
+        <div id="welfareInspectHeaderBox" class="inspect-summary-box"></div>
+        <h3 class="inspect-subheading">Filed Grievances &amp; Attached Documents</h3>
+        <div id="welfareInspectCases" class="inspect-section-list"></div>
+        <h3 class="inspect-subheading">Saved VeerCare AI Conversation History (Read-Only)</h3>
+        <div id="welfareInspectAiLog" class="inspect-ai-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security & Production Architecture Modal -->
+  <div id="securityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="secModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="secModalTitle" data-i18n="secTitle">Security &amp; Production Readiness Architecture (Jury Brief)</h2>
+        <button id="btnCloseSecurity" type="button" class="btn btn-outline-sm" data-i18n="secClose">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="sec-grid">
+          <div class="sec-box">
+            <h3>1. Prototype Boundary (Honest Disclosure)</h3>
+            <p>This build is a <strong>frontend prototype</strong> using browser <code>localStorage</code> and simulated OTP/2FA flows so the jury can test every workflow offline.</p>
+          </div>
+          <div class="sec-box">
+            <h3>2. Govt-Grade Encryption &amp; Storage</h3>
+            <p>Before handling real Service Numbers, PPOs, or ECHS records, backend storage must enforce <strong>AES-256 encryption at rest</strong> and <strong>TLS 1.3 in transit</strong> inside NIC/MeitY-approved cloud hosting.</p>
+          </div>
+          <div class="sec-box">
+            <h3>3. OTP / DigiLocker &amp; RBAC</h3>
+            <p>Citizens authenticate via Aadhaar/Mobile OTP or <strong>DigiLocker</strong> to pull verified PPO/Discharge documents and strictly isolate row-level access to their own complaints.</p>
+          </div>
+          <div class="sec-box">
+            <h3>4. 2FA, Audit Trails &amp; CERT-In Audit</h3>
+            <p>Welfare Officers require mandatory <strong>2FA</strong>. Every status update writes an append-only audit entry, and the full stack must pass <strong>CERT-In empaneled security auditing</strong> prior to deployment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VeerCare Sahayak AI Floating Button & Slide-Up Chat Drawer -->
+  <button id="aiFabBtn" type="button" class="ai-fab no-print" aria-expanded="false" aria-controls="aiChatDrawer">
+    <span class="ai-fab-icon" aria-hidden="true">&#10024;</span>
+    <span data-i18n="aiFabLabel">Ask VeerCare AI</span>
+  </button>
+
+  <aside id="aiChatDrawer" class="ai-drawer no-print hidden" aria-label="VeerCare Sahayak AI Assistant">
+    <div class="ai-drawer-header">
+      <div>
+        <div class="ai-drawer-title-row">
+          <span class="ai-status-dot" aria-hidden="true"></span>
+          <h3 id="aiDrawerHeading" data-i18n="aiDrawerTitle">VeerCare Sahayak AI</h3>
+        </div>
+        <p class="ai-drawer-sub" data-i18n="aiDrawerSub">Offline Assistant &bull; 18px+ Senior-Friendly Guide</p>
+      </div>
+      <button id="btnCloseAiDrawer" type="button" class="btn btn-outline-sm ai-close-btn" aria-label="Close AI Assistant" data-i18n="secClose">Close</button>
+    </div>
+
+    <div id="aiChipRow" class="ai-chips" role="group" aria-label="Quick AI Suggestions">
+      <button type="button" class="ai-chip" data-ai-chip="medical" data-i18n="aiChipMedical">File Urgent Medical Case</button>
+      <button type="button" class="ai-chip" data-ai-chip="status" data-i18n="aiChipStatus">Check My Latest Case Status</button>
+      <button type="button" class="ai-chip" data-ai-chip="sla" data-i18n="aiChipSla">Explain Priority &amp; SLA</button>
+      <button type="button" class="ai-chip" data-ai-chip="helpline" data-i18n="aiChipHelpline">Emergency Helpline</button>
+    </div>
+
+    <div id="aiChatMessages" class="ai-messages" aria-live="polite"></div>
+
+    <form id="aiChatForm" class="ai-input-bar">
+      <input
+        id="aiChatInput"
+        type="text"
+        class="ai-input"
+        data-i18n-placeholder="aiInputPlaceholder"
+        placeholder="Type your issue here (e.g., My ECHS hospital bill is pending)..."
+        autocomplete="off"
+      />
+      <button id="btnAiChatMic" type="button" class="btn btn-secondary ai-mic-btn" title="Speak to VeerCare AI" aria-label="Speak to VeerCare AI">&#127908;</button>
+      <button type="submit" class="btn btn-primary ai-send-btn" data-i18n="aiBtnSend">Ask AI</button>
+    </form>
+  </aside>
+
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
